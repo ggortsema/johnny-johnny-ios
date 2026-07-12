@@ -6,6 +6,7 @@ final class AppSettings: ObservableObject {
     private enum Key {
         static let autoReadResponses = "settings.autoReadResponses"
         static let keepAwake = "settings.keepAwake"
+        static let sendOnRelease = "settings.sendOnRelease"
         static let selectedModelID = "settings.selectedModelID"
     }
 
@@ -17,6 +18,10 @@ final class AppSettings: ObservableObject {
 
     @Published var keepAwake: Bool {
         didSet { defaults.set(keepAwake, forKey: Key.keepAwake) }
+    }
+
+    @Published var sendOnRelease: Bool {
+        didSet { defaults.set(sendOnRelease, forKey: Key.sendOnRelease) }
     }
 
     @Published var selectedModelID: String? {
@@ -33,6 +38,7 @@ final class AppSettings: ObservableObject {
         self.defaults = defaults
         self.autoReadResponses = defaults.bool(forKey: Key.autoReadResponses)
         self.keepAwake = defaults.bool(forKey: Key.keepAwake)
+        self.sendOnRelease = defaults.bool(forKey: Key.sendOnRelease)
         self.selectedModelID = defaults.string(forKey: Key.selectedModelID)
     }
 }

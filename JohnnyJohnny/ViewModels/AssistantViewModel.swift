@@ -30,6 +30,7 @@ final class AssistantViewModel: ObservableObject {
     private var activeCaptureMode: SpeechRecognitionController.CaptureMode?
     private var voiceStartTask: Task<Void, Never>?
     private var draftBeforeVoice = ""
+    private var sendPressToTalkOnFinalTranscript = false
 
     init(
         authSession: AuthSession,
@@ -182,6 +183,7 @@ final class AssistantViewModel: ObservableObject {
         voiceStartTask?.cancel()
         voiceStartTask = nil
         pressIsDown = false
+        sendPressToTalkOnFinalTranscript = false
         speechRecognition.cancel()
         principal = nil
         models = []
@@ -202,6 +204,7 @@ final class AssistantViewModel: ObservableObject {
         voiceStartTask?.cancel()
         voiceStartTask = nil
         pressIsDown = false
+        sendPressToTalkOnFinalTranscript = false
 
         guard state == .listening || state == .transcribing else { return }
 
@@ -243,6 +246,7 @@ final class AssistantViewModel: ObservableObject {
     func endPressToTalk() {
         pressIsDown = false
         if isPressToTalkListening {
+            sendPressToTalkOnFinalTranscript = settings.sendOnRelease
             stopVoiceCapture()
         } else {
             voiceStartTask?.cancel()
@@ -271,6 +275,7 @@ final class AssistantViewModel: ObservableObject {
         voiceStartTask?.cancel()
         voiceStartTask = nil
         pressIsDown = false
+        sendPressToTalkOnFinalTranscript = false
         speechRecognition.cancel()
         liveTranscript = ""
         draft = draftBeforeVoice
@@ -350,6 +355,7 @@ final class AssistantViewModel: ObservableObject {
         lastError = nil
         draftBeforeVoice = draft
         liveTranscript = ""
+        sendPressToTalkOnFinalTranscript = false
 
         do {
             try await speechRecognition.start(mode: mode)
@@ -378,11 +384,22 @@ final class AssistantViewModel: ObservableObject {
     }
 
     private func finishVoiceCapture(with text: String) {
+        let shouldSendImmediately = sendPressToTalkOnFinalTranscript
+        sendPressToTalkOnFinalTranscript = false
+
         liveTranscript = text
         draft = text
         activeCaptureMode = nil
-        state = .review
         Haptics.success()
+
+        if shouldSendImmediately {
+            state = .transcribing
+            Task { [weak self] in
+                await self?.performSend(text: text, retrying: nil)
+            }
+        } else {
+            state = .review
+        }
     }
 
     private func performSend(text: String, retrying messageID: UUID?) async {
@@ -399,6 +416,7 @@ final class AssistantViewModel: ObservableObject {
         voiceStartTask?.cancel()
         voiceStartTask = nil
         pressIsDown = false
+        sendPressToTalkOnFinalTranscript = false
         speechRecognition.cancel()
         lastError = nil
         liveTranscript = ""
@@ -475,6 +493,7 @@ final class AssistantViewModel: ObservableObject {
         voiceStartTask?.cancel()
         voiceStartTask = nil
         pressIsDown = false
+        sendPressToTalkOnFinalTranscript = false
         activeCaptureMode = nil
         liveTranscript = ""
     }

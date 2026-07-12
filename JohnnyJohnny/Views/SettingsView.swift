@@ -103,6 +103,11 @@ struct SettingsView: View {
             }
             .tint(Color.jjAccent)
 
+            Toggle(isOn: $settings.sendOnRelease) {
+                Label("Send on release", systemImage: "paperplane.fill")
+            }
+            .tint(Color.jjAccent)
+
             Toggle(isOn: $settings.keepAwake) {
                 Label("Keep screen awake", systemImage: "sun.max.fill")
             }
@@ -119,7 +124,7 @@ struct SettingsView: View {
         } header: {
             Text("Voice")
         } footer: {
-            Text("Keep Awake only disables screen dimming while Johnny-Johnny is active in the foreground.")
+            Text("Send on Release automatically submits push-to-talk transcription after you release the microphone. Keep Awake only disables screen dimming while Johnny-Johnny is active in the foreground.")
         }
     }
 
