@@ -2,15 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>ClientId</key>
-    <string>REPLACE_WITH_NATIVE_AUTH0_CLIENT_ID</string>
-    <key>Domain</key>
-    <string>dev-ude3gljkecu7ylzt.us.auth0.com</string>
-    <key>Audience</key>
-    <string>https://johnny-johnny.mycroftai.org</string>
-    <key>Scope</key>
-    <string>openid profile email offline_access invoke:assistant</string>
-    <key>APIBaseURL</key>
-    <string>https://johnny-johnny.mycroftai.org/api/v1</string>
+	<key>ClientId</key>
+	<string>tHCmm3sHQw2foB29gnudcJxuptoNCCbT</string>
+	<key>Domain</key>
+	<string>dev-ude3gljkecu7ylzt.us.auth0.com</string>
+	<key>Audience</key>
+	<string>https://johnny-johnny.mycroftai.org</string>
+	<key>Scope</key>
+	<string>openid profile email offline_access invoke:assistant</string>
+	<key>APIBaseURL</key>
+	<string>https://johnny-johnny.mycroftai.org/api/v1</string>
 </dict>
 </plist>

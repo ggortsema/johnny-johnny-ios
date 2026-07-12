@@ -97,7 +97,7 @@ struct SettingsView: View {
     }
 
     private var voiceSection: some View {
-        Section("Voice") {
+        Section {
             Toggle(isOn: $settings.autoReadResponses) {
                 Label("Automatically read responses", systemImage: "speaker.wave.2.fill")
             }
@@ -116,6 +116,8 @@ struct SettingsView: View {
                 }
                 .foregroundStyle(Color.jjDanger)
             }
+        } header: {
+            Text("Voice")
         } footer: {
             Text("Keep Awake only disables screen dimming while Johnny-Johnny is active in the foreground.")
         }
@@ -123,7 +125,7 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var modelSection: some View {
-        Section("Assistant model") {
+        Section {
             if viewModel.models.isEmpty {
                 LabeledContent("Selection") {
                     Text("Server default")
@@ -141,13 +143,15 @@ struct SettingsView: View {
                 }
                 .tint(Color.jjAccent)
             }
+        } header: {
+            Text("Assistant model")
         } footer: {
             Text("Only models returned by the authenticated server allowlist are shown.")
         }
     }
 
     private var conversationSection: some View {
-        Section("Local conversation") {
+        Section {
             Button {
                 Task { await viewModel.clearConversation() }
                 dismiss()
@@ -161,6 +165,8 @@ struct SettingsView: View {
             } label: {
                 Label("Clear local transcript", systemImage: "trash")
             }
+        } header: {
+            Text("Local conversation")
         } footer: {
             Text("Conversation history is stored on this iPhone. The current backend remains stateless between messages.")
         }

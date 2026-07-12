@@ -66,7 +66,7 @@
 		2E51DB87BC51FBDA3EC461E3 /* AssistantViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistantViewModel.swift; sourceTree = "<group>"; };
 		37DB50615626D74F2AF6C720 /* ConversationMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationMessage.swift; sourceTree = "<group>"; };
 		40527273A179053298673AC8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		45F2B022109169823F1ADFF5 /* generate-xcode-project.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = generate-xcode-project.py; sourceTree = "<group>"; };
+		45F2B022109169823F1ADFF5 /* generate-xcode-project.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate-xcode-project.py"; sourceTree = "<group>"; };
 		55809A8BF015AD577C0D2C49 /* AppConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfigurationTests.swift; sourceTree = "<group>"; };
 		6209242222DA8A0A11CB9344 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
 		62484CB4543EB4FE4D6B3C7D /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -98,11 +98,11 @@
 		D12B98D104AB54D968327A2D /* ErrorCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorCard.swift; sourceTree = "<group>"; };
 		D282D0015571FDA6EA6A6BF1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D74340C8D9A065C674CB0169 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
-		D89F4F87F5590C2819215650 /* verify-project.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = verify-project.sh; sourceTree = "<group>"; };
+		D89F4F87F5590C2819215650 /* verify-project.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "verify-project.sh"; sourceTree = "<group>"; };
 		DC5353E34535712234755211 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
 		DE8AF6C0CE27C17E3D4D2ED9 /* TalkToJohnnyJohnnyIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkToJohnnyJohnnyIntent.swift; sourceTree = "<group>"; };
 		E32CC7BBBEE2AC5DA56F7F6D /* PendingAppActionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingAppActionStoreTests.swift; sourceTree = "<group>"; };
-		E972B1AA32EDCE3441649E84 /* configure-auth0.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = configure-auth0.sh; sourceTree = "<group>"; };
+		E972B1AA32EDCE3441649E84 /* configure-auth0.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "configure-auth0.sh"; sourceTree = "<group>"; };
 		EC79DD19FC3E7D8FB60139BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ED48A6FEFA150F3374C371C6 /* StatusPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPill.swift; sourceTree = "<group>"; };
 		F413227EA85AD6437EFC26F4 /* APIContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIContractTests.swift; sourceTree = "<group>"; };
@@ -111,6 +111,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		4B600A77575E0C26C2541FEE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BF8D21E9E84F4DF4F2CFEE1E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -119,43 +126,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4B600A77575E0C26C2541FEE /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		CAEE220ED3D0CE5D599C3E39 /* Project */ = {
+		01DECF5F1C6769EA5A72D5BE /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				EB2E948A8774D9FDCC8337A5 /* JohnnyJohnny */,
-				30B4629A716706829DB16ED3 /* JohnnyJohnnyTests */,
-				1B4FFFFBDA5103C7E9E4DCCA /* docs */,
-				B293F2A4508E5EA7D2629486 /* scripts */,
-				B981B35045BACC2735A597B2 /* .gitignore */,
-				B66BCDC810D3FCEA23D284EF /* README.md */,
-				AF97F4C4B35FAC45D33DFB51 /* CHANGE_SUMMARY.md */,
-				692092DE1C1C8624E142B71D /* Products */,
+				2E51DB87BC51FBDA3EC461E3 /* AssistantViewModel.swift */,
 			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
-		EB2E948A8774D9FDCC8337A5 /* JohnnyJohnny */ = {
+		1B4FFFFBDA5103C7E9E4DCCA /* docs */ = {
 			isa = PBXGroup;
 			children = (
-				545D26A8BDA842DBC177DF7D /* App */,
-				AB78EA32EA549BAEF40D2576 /* Intents */,
-				546B48B5C130774FC177D074 /* Models */,
-				8CEAC5BE3084CE0739E966EB /* Resources */,
-				B38C565D61A24D09727C69D5 /* Services */,
-				5AA6DB93A88BF91E128F2417 /* Support */,
-				01DECF5F1C6769EA5A72D5BE /* ViewModels */,
-				90DD826CDC620441AD0E4E31 /* Views */,
+				7A59812B852FFF7D9106AAA1 /* ACCEPTANCE_CHECKLIST.md */,
+				18FA44229F50986DCC108202 /* AUTH0_SETUP.md */,
+				CE0C37EBC7E39838D190CFF6 /* DEVICE_DEPLOYMENT_IPHONE_17_PRO_MAX.md */,
+				678E46C83C9DD880A1A2A187 /* VALIDATION_REPORT.md */,
 			);
-			path = JohnnyJohnny;
+			path = docs;
+			sourceTree = "<group>";
+		};
+		30B4629A716706829DB16ED3 /* JohnnyJohnnyTests */ = {
+			isa = PBXGroup;
+			children = (
+				F413227EA85AD6437EFC26F4 /* APIContractTests.swift */,
+				55809A8BF015AD577C0D2C49 /* AppConfigurationTests.swift */,
+				A597ED7AC288766B1555C7E3 /* EndpointBuilderTests.swift */,
+				E32CC7BBBEE2AC5DA56F7F6D /* PendingAppActionStoreTests.swift */,
+				2D599F1B0B92C4EC401C1947 /* TranscriptStoreTests.swift */,
+			);
+			path = JohnnyJohnnyTests;
 			sourceTree = "<group>";
 		};
 		545D26A8BDA842DBC177DF7D /* App */ = {
@@ -167,14 +169,6 @@
 			path = App;
 			sourceTree = "<group>";
 		};
-		AB78EA32EA549BAEF40D2576 /* Intents */ = {
-			isa = PBXGroup;
-			children = (
-				DE8AF6C0CE27C17E3D4D2ED9 /* TalkToJohnnyJohnnyIntent.swift */,
-			);
-			path = Intents;
-			sourceTree = "<group>";
-		};
 		546B48B5C130774FC177D074 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -183,33 +177,6 @@
 				68AA87448CEAA5080AE6B56B /* InteractionState.swift */,
 			);
 			path = Models;
-			sourceTree = "<group>";
-		};
-		8CEAC5BE3084CE0739E966EB /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				D282D0015571FDA6EA6A6BF1 /* Assets.xcassets */,
-				290E2B92B2F3A81DC2077579 /* Auth0.plist */,
-				C5BEC0EF452F0699E588B8E7 /* PrivacyInfo.xcprivacy */,
-				EC79DD19FC3E7D8FB60139BB /* Info.plist */,
-			);
-			path = Resources;
-			sourceTree = "<group>";
-		};
-		B38C565D61A24D09727C69D5 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				62484CB4543EB4FE4D6B3C7D /* AppSettings.swift */,
-				C773C30B71C5AA38E37E226F /* AuthSession.swift */,
-				D74340C8D9A065C674CB0169 /* Haptics.swift */,
-				FDF809AE5A180DBF8C2F5D79 /* JohnnyJohnnyAPIClient.swift */,
-				DC5353E34535712234755211 /* NetworkMonitor.swift */,
-				8D726817367B7D059570AFFE /* PendingAppActionStore.swift */,
-				72114DE9C32C20F0F72C16F9 /* SpeechPlaybackController.swift */,
-				B30D50025F81F96EDC33F87C /* SpeechRecognitionController.swift */,
-				7674A81D4340D5539254C1CD /* TranscriptStore.swift */,
-			);
-			path = Services;
 			sourceTree = "<group>";
 		};
 		5AA6DB93A88BF91E128F2417 /* Support */ = {
@@ -223,12 +190,23 @@
 			path = Support;
 			sourceTree = "<group>";
 		};
-		01DECF5F1C6769EA5A72D5BE /* ViewModels */ = {
+		692092DE1C1C8624E142B71D = {
 			isa = PBXGroup;
 			children = (
-				2E51DB87BC51FBDA3EC461E3 /* AssistantViewModel.swift */,
+				845F65209D19F1E91A3C573D /* JohnnyJohnny.app */,
+				9FEED0499F36FF4A8531E2EC /* JohnnyJohnnyTests.xctest */,
 			);
-			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		8CEAC5BE3084CE0739E966EB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D282D0015571FDA6EA6A6BF1 /* Assets.xcassets */,
+				290E2B92B2F3A81DC2077579 /* Auth0.plist */,
+				C5BEC0EF452F0699E588B8E7 /* PrivacyInfo.xcprivacy */,
+				EC79DD19FC3E7D8FB60139BB /* Info.plist */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		90DD826CDC620441AD0E4E31 /* Views */ = {
@@ -247,27 +225,12 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		30B4629A716706829DB16ED3 /* JohnnyJohnnyTests */ = {
+		AB78EA32EA549BAEF40D2576 /* Intents */ = {
 			isa = PBXGroup;
 			children = (
-				F413227EA85AD6437EFC26F4 /* APIContractTests.swift */,
-				55809A8BF015AD577C0D2C49 /* AppConfigurationTests.swift */,
-				A597ED7AC288766B1555C7E3 /* EndpointBuilderTests.swift */,
-				E32CC7BBBEE2AC5DA56F7F6D /* PendingAppActionStoreTests.swift */,
-				2D599F1B0B92C4EC401C1947 /* TranscriptStoreTests.swift */,
+				DE8AF6C0CE27C17E3D4D2ED9 /* TalkToJohnnyJohnnyIntent.swift */,
 			);
-			path = JohnnyJohnnyTests;
-			sourceTree = "<group>";
-		};
-		1B4FFFFBDA5103C7E9E4DCCA /* docs */ = {
-			isa = PBXGroup;
-			children = (
-				7A59812B852FFF7D9106AAA1 /* ACCEPTANCE_CHECKLIST.md */,
-				18FA44229F50986DCC108202 /* AUTH0_SETUP.md */,
-				CE0C37EBC7E39838D190CFF6 /* DEVICE_DEPLOYMENT_IPHONE_17_PRO_MAX.md */,
-				678E46C83C9DD880A1A2A187 /* VALIDATION_REPORT.md */,
-			);
-			path = docs;
+			path = Intents;
 			sourceTree = "<group>";
 		};
 		B293F2A4508E5EA7D2629486 /* scripts */ = {
@@ -280,40 +243,57 @@
 			path = scripts;
 			sourceTree = "<group>";
 		};
-		692092DE1C1C8624E142B71D /* Products */ = {
+		B38C565D61A24D09727C69D5 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				845F65209D19F1E91A3C573D /* JohnnyJohnny.app */,
-				9FEED0499F36FF4A8531E2EC /* JohnnyJohnnyTests.xctest */,
+				62484CB4543EB4FE4D6B3C7D /* AppSettings.swift */,
+				C773C30B71C5AA38E37E226F /* AuthSession.swift */,
+				D74340C8D9A065C674CB0169 /* Haptics.swift */,
+				FDF809AE5A180DBF8C2F5D79 /* JohnnyJohnnyAPIClient.swift */,
+				DC5353E34535712234755211 /* NetworkMonitor.swift */,
+				8D726817367B7D059570AFFE /* PendingAppActionStore.swift */,
+				72114DE9C32C20F0F72C16F9 /* SpeechPlaybackController.swift */,
+				B30D50025F81F96EDC33F87C /* SpeechRecognitionController.swift */,
+				7674A81D4340D5539254C1CD /* TranscriptStore.swift */,
 			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CAEE220ED3D0CE5D599C3E39 = {
+			isa = PBXGroup;
+			children = (
+				EB2E948A8774D9FDCC8337A5 /* JohnnyJohnny */,
+				30B4629A716706829DB16ED3 /* JohnnyJohnnyTests */,
+				1B4FFFFBDA5103C7E9E4DCCA /* docs */,
+				B293F2A4508E5EA7D2629486 /* scripts */,
+				B981B35045BACC2735A597B2 /* .gitignore */,
+				B66BCDC810D3FCEA23D284EF /* README.md */,
+				AF97F4C4B35FAC45D33DFB51 /* CHANGE_SUMMARY.md */,
+				692092DE1C1C8624E142B71D,
+			);
+			sourceTree = "<group>";
+		};
+		EB2E948A8774D9FDCC8337A5 /* JohnnyJohnny */ = {
+			isa = PBXGroup;
+			children = (
+				545D26A8BDA842DBC177DF7D /* App */,
+				AB78EA32EA549BAEF40D2576 /* Intents */,
+				546B48B5C130774FC177D074 /* Models */,
+				8CEAC5BE3084CE0739E966EB /* Resources */,
+				B38C565D61A24D09727C69D5 /* Services */,
+				5AA6DB93A88BF91E128F2417 /* Support */,
+				01DECF5F1C6769EA5A72D5BE /* ViewModels */,
+				90DD826CDC620441AD0E4E31 /* Views */,
+			);
+			path = JohnnyJohnny;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		B902F7C2327297FC583709E1 /* JohnnyJohnny */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 8A60603318F4F2D479103030 /* Build configuration list for PBXNativeTarget JohnnyJohnny */;
-			buildPhases = (
-				68794D95D50DF8ED5158D413 /* Sources */,
-				BF8D21E9E84F4DF4F2CFEE1E /* Frameworks */,
-				253694B87BCB5FB6ECA0DC84 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = JohnnyJohnny;
-			packageProductDependencies = (
-				38FB6167D95BAB73D7B2B311 /* Auth0 */,
-			);
-			productName = JohnnyJohnny;
-			productReference = 845F65209D19F1E91A3C573D /* JohnnyJohnny.app */;
-			productType = "com.apple.product-type.application";
-		};
 		6A1E24F1D627678E5C8106C0 /* JohnnyJohnnyTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7C210B295701AD5D084AF162 /* Build configuration list for PBXNativeTarget JohnnyJohnnyTests */;
+			buildConfigurationList = 7C210B295701AD5D084AF162 /* Build configuration list for PBXNativeTarget "JohnnyJohnnyTests" */;
 			buildPhases = (
 				4FCE40ED97F11DB24B3D493D /* Sources */,
 				4B600A77575E0C26C2541FEE /* Frameworks */,
@@ -331,6 +311,26 @@
 			productReference = 9FEED0499F36FF4A8531E2EC /* JohnnyJohnnyTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B902F7C2327297FC583709E1 /* JohnnyJohnny */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A60603318F4F2D479103030 /* Build configuration list for PBXNativeTarget "JohnnyJohnny" */;
+			buildPhases = (
+				68794D95D50DF8ED5158D413 /* Sources */,
+				BF8D21E9E84F4DF4F2CFEE1E /* Frameworks */,
+				253694B87BCB5FB6ECA0DC84 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JohnnyJohnny;
+			packageProductDependencies = (
+				38FB6167D95BAB73D7B2B311 /* Auth0 */,
+			);
+			productName = JohnnyJohnny;
+			productReference = 845F65209D19F1E91A3C573D /* JohnnyJohnny.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -341,16 +341,16 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
-					B902F7C2327297FC583709E1 = {
-						CreatedOnToolsVersion = 26.6;
-					};
 					6A1E24F1D627678E5C8106C0 = {
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = B902F7C2327297FC583709E1;
 					};
+					B902F7C2327297FC583709E1 = {
+						CreatedOnToolsVersion = 26.6;
+					};
 				};
 			};
-			buildConfigurationList = 99DE79F146C1665D0B462638 /* Build configuration list for PBXProject JohnnyJohnny */;
+			buildConfigurationList = 99DE79F146C1665D0B462638 /* Build configuration list for PBXProject "JohnnyJohnny" */;
 			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -358,11 +358,11 @@
 				en,
 				Base,
 			);
-			mainGroup = CAEE220ED3D0CE5D599C3E39 /* Project */;
+			mainGroup = CAEE220ED3D0CE5D599C3E39;
 			packageReferences = (
-				25AC07EF52E849D6770D2BEF /* XCRemoteSwiftPackageReference Auth0.swift */,
+				25AC07EF52E849D6770D2BEF /* XCRemoteSwiftPackageReference "Auth0" */,
 			);
-			productRefGroup = 692092DE1C1C8624E142B71D /* Products */;
+			productRefGroup = 692092DE1C1C8624E142B71D;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -393,6 +393,18 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		4FCE40ED97F11DB24B3D493D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C6DF83BCFCB95DC9BF6A3FD /* APIContractTests.swift in Sources */,
+				2996EC0CD372EC7D180A17FF /* AppConfigurationTests.swift in Sources */,
+				2ED4DA24574FDD776BCD3CC6 /* EndpointBuilderTests.swift in Sources */,
+				76A89F6E2FDDFD45F53F8A74 /* PendingAppActionStoreTests.swift in Sources */,
+				03070EA4D449325E926545E7 /* TranscriptStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		68794D95D50DF8ED5158D413 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -429,18 +441,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4FCE40ED97F11DB24B3D493D /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				9C6DF83BCFCB95DC9BF6A3FD /* APIContractTests.swift in Sources */,
-				2996EC0CD372EC7D180A17FF /* AppConfigurationTests.swift in Sources */,
-				2ED4DA24574FDD776BCD3CC6 /* EndpointBuilderTests.swift in Sources */,
-				76A89F6E2FDDFD45F53F8A74 /* PendingAppActionStoreTests.swift in Sources */,
-				03070EA4D449325E926545E7 /* TranscriptStoreTests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -452,6 +452,33 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		322E770679E22DCE997AB5EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.mycroftai.johnnyjohnny.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JohnnyJohnny.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JohnnyJohnny";
+				TEST_TARGET_NAME = JohnnyJohnny;
+			};
+			name = Release;
+		};
 		41F4B1CEEACC5CF5F3860887 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -515,6 +542,62 @@
 			};
 			name = Debug;
 		};
+		6649D2CEEA1D031C9DAC60DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.mycroftai.johnnyjohnny.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JohnnyJohnny.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JohnnyJohnny";
+				TEST_TARGET_NAME = JohnnyJohnny;
+			};
+			name = Debug;
+		};
+		8931D22D5340A79AD672B19B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4967U5TT4C;
+				ENABLE_APPINTENTS_METADATA_EXTRACTION = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = JohnnyJohnny/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.mycroftai.johnnyjohnny;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		96B9C483016A0F8F6F2C8217 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -570,35 +653,6 @@
 			};
 			name = Release;
 		};
-		8931D22D5340A79AD672B19B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_APPINTENTS_METADATA_EXTRACTION = YES;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = JohnnyJohnny/Resources/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.mycroftai.johnnyjohnny;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_STRICT_CONCURRENCY = minimal;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
 		FCF409BC55A1B31258718FD8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -606,7 +660,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4967U5TT4C;
 				ENABLE_APPINTENTS_METADATA_EXTRACTION = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -628,82 +682,10 @@
 			};
 			name = Release;
 		};
-		6649D2CEEA1D031C9DAC60DC /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.mycroftai.johnnyjohnny.tests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_STRICT_CONCURRENCY = minimal;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JohnnyJohnny.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JohnnyJohnny";
-				TEST_TARGET_NAME = JohnnyJohnny;
-			};
-			name = Debug;
-		};
-		322E770679E22DCE997AB5EA /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.mycroftai.johnnyjohnny.tests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_STRICT_CONCURRENCY = minimal;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JohnnyJohnny.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JohnnyJohnny";
-				TEST_TARGET_NAME = JohnnyJohnny;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		99DE79F146C1665D0B462638 /* Build configuration list for PBXProject JohnnyJohnny */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				41F4B1CEEACC5CF5F3860887 /* Debug */,
-				96B9C483016A0F8F6F2C8217 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		8A60603318F4F2D479103030 /* Build configuration list for PBXNativeTarget JohnnyJohnny */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				8931D22D5340A79AD672B19B /* Debug */,
-				FCF409BC55A1B31258718FD8 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		7C210B295701AD5D084AF162 /* Build configuration list for PBXNativeTarget JohnnyJohnnyTests */ = {
+		7C210B295701AD5D084AF162 /* Build configuration list for PBXNativeTarget "JohnnyJohnnyTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6649D2CEEA1D031C9DAC60DC /* Debug */,
@@ -712,10 +694,28 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8A60603318F4F2D479103030 /* Build configuration list for PBXNativeTarget "JohnnyJohnny" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8931D22D5340A79AD672B19B /* Debug */,
+				FCF409BC55A1B31258718FD8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		99DE79F146C1665D0B462638 /* Build configuration list for PBXProject "JohnnyJohnny" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41F4B1CEEACC5CF5F3860887 /* Debug */,
+				96B9C483016A0F8F6F2C8217 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		25AC07EF52E849D6770D2BEF /* XCRemoteSwiftPackageReference Auth0.swift */ = {
+		25AC07EF52E849D6770D2BEF /* XCRemoteSwiftPackageReference "Auth0" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/auth0/Auth0.swift";
 			requirement = {
@@ -728,7 +728,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		38FB6167D95BAB73D7B2B311 /* Auth0 */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 25AC07EF52E849D6770D2BEF /* XCRemoteSwiftPackageReference Auth0.swift */;
+			package = 25AC07EF52E849D6770D2BEF /* XCRemoteSwiftPackageReference "Auth0" */;
 			productName = Auth0;
 		};
 /* End XCSwiftPackageProductDependency section */
