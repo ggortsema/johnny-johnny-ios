@@ -297,7 +297,7 @@ struct AssistantView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.jjMutedText)
                 } else {
-                    Text(viewModel.isHandsFreeListening ? "Tap Stop when finished" : (viewModel.settings.sendOnRelease ? "Press, speak, and release to send" : "Press and hold to talk"))
+                    Text(viewModel.isHandsFreeListening ? (viewModel.settings.sendOnRelease ? "Speak, then pause for two seconds to send" : "Tap Stop when finished") : (viewModel.settings.sendOnRelease ? "Press, speak, and release to send" : "Press and hold to talk"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Color.jjMutedText)
                 }

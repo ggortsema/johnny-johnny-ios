@@ -8,6 +8,8 @@ final class AppSettings: ObservableObject {
         static let keepAwake = "settings.keepAwake"
         static let sendOnRelease = "settings.sendOnRelease"
         static let selectedModelID = "settings.selectedModelID"
+        static let selectedSpeechVoiceIdentifier = "settings.selectedSpeechVoiceIdentifier"
+        static let preferEnhancedSpeechVoices = "settings.preferEnhancedSpeechVoices"
     }
 
     private let defaults: UserDefaults
@@ -26,11 +28,25 @@ final class AppSettings: ObservableObject {
 
     @Published var selectedModelID: String? {
         didSet {
-            if let selectedModelID, !selectedModelID.isEmpty {
-                defaults.set(selectedModelID, forKey: Key.selectedModelID)
-            } else {
-                defaults.removeObject(forKey: Key.selectedModelID)
-            }
+            persistOptionalString(selectedModelID, forKey: Key.selectedModelID)
+        }
+    }
+
+    @Published var selectedSpeechVoiceIdentifier: String? {
+        didSet {
+            persistOptionalString(
+                selectedSpeechVoiceIdentifier,
+                forKey: Key.selectedSpeechVoiceIdentifier
+            )
+        }
+    }
+
+    @Published var preferEnhancedSpeechVoices: Bool {
+        didSet {
+            defaults.set(
+                preferEnhancedSpeechVoices,
+                forKey: Key.preferEnhancedSpeechVoices
+            )
         }
     }
 
@@ -40,5 +56,24 @@ final class AppSettings: ObservableObject {
         self.keepAwake = defaults.bool(forKey: Key.keepAwake)
         self.sendOnRelease = defaults.bool(forKey: Key.sendOnRelease)
         self.selectedModelID = defaults.string(forKey: Key.selectedModelID)
+        self.selectedSpeechVoiceIdentifier = defaults.string(
+            forKey: Key.selectedSpeechVoiceIdentifier
+        )
+
+        if defaults.object(forKey: Key.preferEnhancedSpeechVoices) == nil {
+            self.preferEnhancedSpeechVoices = true
+        } else {
+            self.preferEnhancedSpeechVoices = defaults.bool(
+                forKey: Key.preferEnhancedSpeechVoices
+            )
+        }
+    }
+
+    private func persistOptionalString(_ value: String?, forKey key: String) {
+        if let value, !value.isEmpty {
+            defaults.set(value, forKey: key)
+        } else {
+            defaults.removeObject(forKey: key)
+        }
     }
 }

@@ -103,8 +103,31 @@ struct SettingsView: View {
             }
             .tint(Color.jjAccent)
 
+            Toggle(isOn: $settings.preferEnhancedSpeechVoices) {
+                Label("Prefer enhanced voices", systemImage: "waveform.badge.plus")
+            }
+            .tint(Color.jjAccent)
+
+            Picker("Spoken voice", selection: $settings.selectedSpeechVoiceIdentifier) {
+                Text("Automatic best available")
+                    .tag(nil as String?)
+
+                ForEach(SpeechPlaybackController.availableVoices()) { voice in
+                    Text(voice.displayName)
+                        .tag(voice.identifier as String?)
+                }
+            }
+            .tint(Color.jjAccent)
+
+            Button {
+                viewModel.previewSelectedVoice()
+            } label: {
+                Label("Preview selected voice", systemImage: "play.circle.fill")
+            }
+            .foregroundStyle(Color.jjAccent)
+
             Toggle(isOn: $settings.sendOnRelease) {
-                Label("Send on release", systemImage: "paperplane.fill")
+                Label("Automatically send voice messages", systemImage: "paperplane.fill")
             }
             .tint(Color.jjAccent)
 
@@ -124,7 +147,7 @@ struct SettingsView: View {
         } header: {
             Text("Voice")
         } footer: {
-            Text("Send on Release automatically submits push-to-talk transcription after you release the microphone. Keep Awake only disables screen dimming while Johnny-Johnny is active in the foreground.")
+            Text("Choose any speech voice installed on this iPhone. Automatic selection prefers Premium, then Enhanced, then Default quality in your current language. Additional voices can be downloaded in iPhone Spoken Content settings. Automatic voice sending uses release for push-to-talk and two seconds of silence for Action-button listening.")
         }
     }
 

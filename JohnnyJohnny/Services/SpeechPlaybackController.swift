@@ -2,6 +2,31 @@ import Combine
 import AVFoundation
 import Foundation
 
+struct SpeechVoiceOption: Identifiable, Hashable {
+    let identifier: String
+    let name: String
+    let language: String
+    let localizedLanguage: String
+    let quality: AVSpeechSynthesisVoiceQuality
+
+    var id: String { identifier }
+
+    var qualityLabel: String {
+        switch quality {
+        case .premium:
+            return "Premium"
+        case .enhanced:
+            return "Enhanced"
+        default:
+            return "Default"
+        }
+    }
+
+    var displayName: String {
+        "\(name) — \(localizedLanguage) — \(qualityLabel)"
+    }
+}
+
 @MainActor
 final class SpeechPlaybackController: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published private(set) var isSpeaking = false
@@ -17,7 +42,47 @@ final class SpeechPlaybackController: NSObject, ObservableObject, AVSpeechSynthe
         synthesizer.delegate = self
     }
 
-    func speak(_ text: String) {
+    static func availableVoices() -> [SpeechVoiceOption] {
+        let currentLanguage = Locale.current.language.languageCode?.identifier
+
+        return AVSpeechSynthesisVoice.speechVoices()
+            .map { voice in
+                let localizedLanguage = Locale.current.localizedString(
+                    forIdentifier: voice.language
+                ) ?? voice.language
+
+                return SpeechVoiceOption(
+                    identifier: voice.identifier,
+                    name: voice.name,
+                    language: voice.language,
+                    localizedLanguage: localizedLanguage,
+                    quality: voice.quality
+                )
+            }
+            .sorted { lhs, rhs in
+                let lhsCurrentLanguage = languageCode(for: lhs.language) == currentLanguage
+                let rhsCurrentLanguage = languageCode(for: rhs.language) == currentLanguage
+
+                if lhsCurrentLanguage != rhsCurrentLanguage {
+                    return lhsCurrentLanguage
+                }
+                if lhs.quality != rhs.quality {
+                    return qualityRank(lhs.quality) > qualityRank(rhs.quality)
+                }
+                if lhs.localizedLanguage != rhs.localizedLanguage {
+                    return lhs.localizedLanguage.localizedCaseInsensitiveCompare(
+                        rhs.localizedLanguage
+                    ) == .orderedAscending
+                }
+                return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+            }
+    }
+
+    func speak(
+        _ text: String,
+        selectedVoiceIdentifier: String?,
+        preferEnhancedVoices: Bool
+    ) {
         let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalized.isEmpty else { return }
 
@@ -33,8 +98,10 @@ final class SpeechPlaybackController: NSObject, ObservableObject, AVSpeechSynthe
         }
 
         let utterance = AVSpeechUtterance(string: normalized)
-        let language = Locale.current.identifier.replacingOccurrences(of: "_", with: "-")
-        utterance.voice = AVSpeechSynthesisVoice(language: language)
+        utterance.voice = resolvedVoice(
+            selectedVoiceIdentifier: selectedVoiceIdentifier,
+            preferEnhancedVoices: preferEnhancedVoices
+        )
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate
         activeUtterance = utterance
         isSpeaking = true
@@ -43,6 +110,49 @@ final class SpeechPlaybackController: NSObject, ObservableObject, AVSpeechSynthe
 
     func stop() {
         stop(notify: true)
+    }
+
+    private func resolvedVoice(
+        selectedVoiceIdentifier: String?,
+        preferEnhancedVoices: Bool
+    ) -> AVSpeechSynthesisVoice? {
+        if let selectedVoiceIdentifier,
+           let selectedVoice = AVSpeechSynthesisVoice(identifier: selectedVoiceIdentifier) {
+            return selectedVoice
+        }
+
+        let localeIdentifier = Locale.current.identifier.replacingOccurrences(of: "_", with: "-")
+        guard preferEnhancedVoices else {
+            return AVSpeechSynthesisVoice(language: localeIdentifier)
+        }
+
+        let available = AVSpeechSynthesisVoice.speechVoices()
+        let preferredLanguageCode = Locale.current.language.languageCode?.identifier
+
+        let matchingLanguage = available.filter {
+            Self.languageCode(for: $0.language) == preferredLanguageCode
+        }
+
+        let candidates = matchingLanguage.isEmpty ? available : matchingLanguage
+
+        return candidates.max { lhs, rhs in
+            Self.qualityRank(lhs.quality) < Self.qualityRank(rhs.quality)
+        } ?? AVSpeechSynthesisVoice(language: localeIdentifier)
+    }
+
+    private static func qualityRank(_ quality: AVSpeechSynthesisVoiceQuality) -> Int {
+        switch quality {
+        case .premium:
+            return 3
+        case .enhanced:
+            return 2
+        default:
+            return 1
+        }
+    }
+
+    private static func languageCode(for identifier: String) -> String? {
+        Locale(identifier: identifier).language.languageCode?.identifier
     }
 
     private func stop(notify: Bool) {
